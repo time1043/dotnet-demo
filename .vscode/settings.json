@@ -1,0 +1,7 @@
+{
+  "dotnet.defaultSolution": "BlazorApp.slnx",
+  "[csharp]": {
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "ms-dotnettools.csharp"
+  }
+}
