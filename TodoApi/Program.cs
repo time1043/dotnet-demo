@@ -1,5 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
+using TodoApi.Features.Todos;
+using TodoApi.Infrastructure;
 
 // WebApplicationBuilder 
 var builder = WebApplication.CreateBuilder(args);

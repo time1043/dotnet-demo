@@ -1,4 +1,7 @@
 using Microsoft.EntityFrameworkCore;
+using TodoApi.Features.Todos;
+
+namespace TodoApi.Infrastructure;
 
 // Microsoft.EntityFrameworkCore.DbContext
 public class TodoDb : DbContext
