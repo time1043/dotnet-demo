@@ -21,17 +21,17 @@ public static class TodoEndpoints
     }
 
     // DI injection
-    static async Task<IResult> GetAllTodos(TodoDb db)
+    public static async Task<IResult> GetAllTodos(TodoDb db)
     {
         return TypedResults.Ok(await db.Todos.Select(x => new TodoItemDTO(x)).ToArrayAsync());
     }
 
-    static async Task<IResult> GetCompleteTodos(TodoDb db)
+    public static async Task<IResult> GetCompleteTodos(TodoDb db)
     {
         return TypedResults.Ok(await db.Todos.Where(t => t.IsComplete).Select(x => new TodoItemDTO(x)).ToListAsync());
     }
 
-    static async Task<IResult> GetTodo(int id, TodoDb db)
+    public static async Task<IResult> GetTodo(int id, TodoDb db)
     {
         return await db.Todos.FindAsync(id)
             is Todo todo
@@ -39,7 +39,7 @@ public static class TodoEndpoints
                 : TypedResults.NotFound();
     }
 
-    static async Task<IResult> CreateTodo(TodoItemDTO todoItemDTO, TodoDb db)
+    public static async Task<IResult> CreateTodo(TodoItemDTO todoItemDTO, TodoDb db)
     {
         var todoItem = new Todo
         {
@@ -55,7 +55,7 @@ public static class TodoEndpoints
         return TypedResults.Created($"/todoitems/{todoItem.Id}", todoItemDTO);
     }
 
-    static async Task<IResult> UpdateTodo(int id, TodoItemDTO todoItemDTO, TodoDb db)
+    public static async Task<IResult> UpdateTodo(int id, TodoItemDTO todoItemDTO, TodoDb db)
     {
         var todo = await db.Todos.FindAsync(id);
 
@@ -69,7 +69,7 @@ public static class TodoEndpoints
         return TypedResults.NoContent();
     }
 
-    static async Task<IResult> PatchTodo(int id, TodoPatchDto inputTodo, TodoDb db)
+    public static async Task<IResult> PatchTodo(int id, TodoPatchDto inputTodo, TodoDb db)
     {
         var todo = await db.Todos.FindAsync(id);
 
@@ -83,7 +83,7 @@ public static class TodoEndpoints
         return TypedResults.NoContent();
     }
 
-    static async Task<IResult> DeleteTodo(int id, TodoDb db)
+    public static async Task<IResult> DeleteTodo(int id, TodoDb db)
     {
         if (await db.Todos.FindAsync(id) is Todo todo)
         {
