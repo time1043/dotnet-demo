@@ -1,3 +1,7 @@
+using TodoApi.Models;
+
+namespace TodoApi.Dtos;
+
 public class TodoItemDTO
 {
     public int Id { get; set; }

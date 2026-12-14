@@ -1,4 +1,9 @@
 using Microsoft.EntityFrameworkCore;
+using TodoApi.Data;
+using TodoApi.Dtos;
+using TodoApi.Models;
+
+namespace TodoApi.Endpoints;
 
 public static class TodoEndpoints
 {

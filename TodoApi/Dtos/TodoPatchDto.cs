@@ -1,3 +1,5 @@
+namespace TodoApi.Dtos;
+
 public class TodoPatchDto
 {
     public string? Name { get; set; }
