@@ -4,6 +4,7 @@ using Scalar.AspNetCore;
 // WebApplicationBuilder 
 var builder = WebApplication.CreateBuilder(args);
 
+// DI registration
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<TodoDb>(opt => opt.UseInMemoryDatabase("TodoList"));
 
@@ -19,6 +20,7 @@ if (app.Environment.IsDevelopment())
     app.MapScalarApiReference();
 }
 
+// DI injection
 app.MapGet("/todoitems", async (TodoDb db) =>
     await db.Todos.ToListAsync());
 
