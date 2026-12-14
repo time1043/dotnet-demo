@@ -1,3 +1,5 @@
+namespace TodoApi.Features.Todos;
+
 public class TodoPatchDto
 {
     public string? Name { get; set; }

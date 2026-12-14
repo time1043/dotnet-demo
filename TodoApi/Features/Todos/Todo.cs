@@ -1,3 +1,5 @@
+namespace TodoApi.Features.Todos;
+
 public class Todo
 {
     public int Id { get; set; }
