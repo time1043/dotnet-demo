@@ -9,6 +9,7 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+// http://localhost:5033/openapi/v1.json
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -21,6 +22,7 @@ var summaries = new[]
     "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching"
 };
 
+// GET http://localhost:5033/weatherforecast
 app.MapGet("/weatherforecast", () =>
 {
     var forecast = Enumerable.Range(1, 5).Select(index =>
