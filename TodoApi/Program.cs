@@ -9,9 +9,15 @@ builder.Services.AddOpenApi();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+// http://localhost:5155/openapi/v1.json
+// http://localhost:5155/swagger
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.UseSwaggerUi(options =>
+   {
+       options.DocumentPath = "/openapi/v1.json";
+   });
 }
 
 app.UseHttpsRedirection();
